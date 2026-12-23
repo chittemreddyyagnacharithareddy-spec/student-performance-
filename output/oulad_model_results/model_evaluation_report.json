@@ -1,0 +1,67 @@
+{
+    "Random Forest": {
+        "confusion_matrix": [
+            [
+                2460,
+                657
+            ],
+            [
+                872,
+                1507
+            ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       0.74      0.79      0.76      3117\n           1       0.70      0.63      0.66      2379\n\n    accuracy                           0.72      5496\n   macro avg       0.72      0.71      0.71      5496\nweighted avg       0.72      0.72      0.72      5496\n"
+    },
+    "XGBoost": {
+        "confusion_matrix": [
+            [
+                2379,
+                738
+            ],
+            [
+                841,
+                1538
+            ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       0.74      0.76      0.75      3117\n           1       0.68      0.65      0.66      2379\n\n    accuracy                           0.71      5496\n   macro avg       0.71      0.70      0.71      5496\nweighted avg       0.71      0.71      0.71      5496\n"
+    },
+    "Decision Tree": {
+        "confusion_matrix": [
+            [
+                2372,
+                745
+            ],
+            [
+                965,
+                1414
+            ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       0.71      0.76      0.74      3117\n           1       0.65      0.59      0.62      2379\n\n    accuracy                           0.69      5496\n   macro avg       0.68      0.68      0.68      5496\nweighted avg       0.69      0.69      0.69      5496\n"
+    },
+    "Logistic Regression": {
+        "confusion_matrix": [
+            [
+                2368,
+                749
+            ],
+            [
+                815,
+                1564
+            ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       0.74      0.76      0.75      3117\n           1       0.68      0.66      0.67      2379\n\n    accuracy                           0.72      5496\n   macro avg       0.71      0.71      0.71      5496\nweighted avg       0.71      0.72      0.71      5496\n"
+    },
+    "Linear SVM": {
+        "confusion_matrix": [
+            [
+                2381,
+                736
+            ],
+            [
+                828,
+                1551
+            ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n           0       0.74      0.76      0.75      3117\n           1       0.68      0.65      0.66      2379\n\n    accuracy                           0.72      5496\n   macro avg       0.71      0.71      0.71      5496\nweighted avg       0.71      0.72      0.71      5496\n"
+    }
+}

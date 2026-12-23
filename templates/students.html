@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        nav {
+            background: white;
+            padding: 16px 35px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1800px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .section-title {
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: #172554;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            nav {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Performance Early Warning System</h1>
+    <p>Student Academic Prediction Records</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/predict">Predict Performance</a>
+    <a href="/students">Students</a>
+</nav>
+
+<div class="container">
+
+    <h2>Student Records</h2>
+
+    <p class="description">
+        View complete student personal details and academic information
+        registered in the early warning system.
+    </p>
+
+    <a href="/predict" class="button">+ Add New Prediction</a>
+
+    <h3 class="section-title">Student Personal and Academic Details</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Department</th>
+                    <th>Course</th>
+                    <th>Academic Year</th>
+                    <th>Year of Study</th>
+                    <th>Semester</th>
+                    <th>Section</th>
+                    <th>Gender</th>
+                    <th>Date of Birth</th>
+                    <th>Email</th>
+                    <th>Previous Semester GPA</th>
+                    <th>Previous Semester Result</th>
+                    <th>Number of Backlogs</th>
+                    <th>Guardian Name</th>
+                    <th>Guardian Contact</th>
+                    <th>Registered On</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.student_id }}</td>
+                    <td>{{ student.student_name or 'N/A' }}</td>
+                    <td>{{ student.department or 'N/A' }}</td>
+                    <td>{{ student.course or 'N/A' }}</td>
+                    <td>{{ student.academic_year or 'N/A' }}</td>
+                    <td>{{ student.year_of_study or 'N/A' }}</td>
+                    <td>{{ student.semester or 'N/A' }}</td>
+                    <td>{{ student.section or 'N/A' }}</td>
+                    <td>{{ student.gender or 'N/A' }}</td>
+                    <td>{{ student.date_of_birth or 'N/A' }}</td>
+                    <td>{{ student.email or 'N/A' }}</td>
+                    <td>{{ student.previous_semester_gpa if student.previous_semester_gpa is not none else 'N/A' }}</td>
+                    <td>{{ student.previous_semester_result or 'N/A' }}</td>
+                    <td>{{ student.number_of_backlogs if student.number_of_backlogs is not none else 'N/A' }}</td>
+                    <td>{{ student.guardian_name or 'N/A' }}</td>
+                    <td>{{ student.guardian_contact or 'N/A' }}</td>
+                    <td>{{ student.created_at }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="17" class="empty">
+                        No student records available yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

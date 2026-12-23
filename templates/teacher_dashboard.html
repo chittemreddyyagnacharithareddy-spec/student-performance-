@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 24px 35px;
+        }
+
+        nav {
+            background: white;
+            padding: 16px 35px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: bold;
+            margin-right: 25px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+            border-left: 5px solid #2563eb;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .high {
+            border-left-color: #dc2626;
+        }
+
+        .moderate {
+            border-left-color: #f59e0b;
+        }
+
+        .low {
+            border-left-color: #16a34a;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .risk-high {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .risk-moderate {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+        }
+
+        .probability {
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Teacher Dashboard</h1>
+    <p>Student Performance Early Warning System</p>
+</header>
+
+<nav>
+    <a href="/">Main Dashboard</a>
+    <a href="/predict">Predict Performance</a>
+    <a href="/students">Student Records</a>
+    <a href="/teacher-dashboard">Teacher Dashboard</a>
+    <a href="/subject-marks">Subject Marks</a>
+    <a href="{{ url_for('interventions') }}">Intervention Management</a>
+</nav>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Teacher</h2>
+        <p>
+            Monitor student academic performance and identify
+            students who may need additional support.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Predicted Students</h3>
+            <h2>{{ predicted_students }}</h2>
+        </div>
+
+        <div class="card high">
+            <h3>High Risk Students</h3>
+            <h2>{{ high_risk }}</h2>
+        </div>
+
+        <div class="card moderate">
+            <h3>Moderate Risk Students</h3>
+            <h2>{{ moderate_risk }}</h2>
+        </div>
+
+        <div class="card low">
+            <h3>Low Risk Students</h3>
+            <h2>{{ low_risk }}</h2>
+        </div>
+
+    </div>
+
+    
+    <div class="section">
+
+        <h2>Student-wise Weakest Subject Analysis</h2>
+
+        <p>
+            Identifies each student's lowest-scoring subject
+            based on saved subject marks.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Weakest Subject</th>
+                        <th>Semester</th>
+                        <th>Percentage</th>
+                        <th>Subject Status</th>
+                        <th>Learning Videos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    {% if student.id in weakest_subjects %}
+
+                    {% set weak = weakest_subjects[student.id] %}
+
+                    <tr>
+                        <td>{{ student.student_id }}</td>
+
+                        <td>{{ student.student_name or 'N/A' }}</td>
+
+                        <td>{{ weak.subject_name }}</td>
+
+                        <td>{{ weak.semester }}</td>
+
+                        <td>{{ "%.2f"|format(weak.percentage) }}%</td>
+
+                        <td>
+                            {% if weak.percentage < 40 %}
+                                <span class="risk-high">WEAK</span>
+                            {% elif weak.percentage < 60 %}
+                                <span class="risk-moderate">NEEDS IMPROVEMENT</span>
+                            {% else %}
+                                <span class="risk-low">SATISFACTORY</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if weak.percentage < 60 %}
+                                <a
+                                    href="https://www.youtube.com/results?search_query={{ (weak.subject_name ~ ' beginner lecture tutorial')|urlencode }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Watch Learning Videos
+                                </a>
+                            {% else %}
+                                No recommendation needed
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% endif %}
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No subject marks available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+<div class="section">
+
+        <h2>Students Requiring Attention</h2>
+
+        <p>
+            Students are displayed according to their latest
+            available prediction.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Semester</th>
+                        <th>Predicted Status</th>
+                        <th>Risk Probability</th>
+                        <th>Risk Level</th>
+                        <th>Model</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    {% if student.risk_probability is not none %}
+
+                    {% set probability = student.risk_probability | float %}
+
+                    <tr>
+                        <td>{{ student.student_id }}</td>
+
+                        <td>{{ student.student_name or 'N/A' }}</td>
+
+                        <td>{{ student.department or 'N/A' }}</td>
+
+                        <td>{{ student.semester or 'N/A' }}</td>
+
+                        <td>{{ student.predicted_status }}</td>
+
+                        <td class="probability">
+                            {{ "%.2f"|format(probability) }}%
+                        </td>
+
+                        <td>
+                            {% if probability >= 70 %}
+                                <span class="risk-high">HIGH</span>
+                            {% elif probability >= 40 %}
+                                <span class="risk-moderate">MODERATE</span>
+                            {% else %}
+                                <span class="risk-low">LOW</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ student.model_name or 'N/A' }}</td>
+                    </tr>
+
+                    {% endif %}
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No student records available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

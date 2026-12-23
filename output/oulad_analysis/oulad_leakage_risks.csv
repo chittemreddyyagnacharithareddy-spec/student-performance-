@@ -1,0 +1,9 @@
+risk,severity,notes
+Using final_result as input,Critical,final_result is the outcome/target source.
+Using full-course assessment aggregates,High,Including Exam scores or TMAs submitted after prediction point leaks future info.
+Using full-course VLE clicks,High,Clicks after prediction cutoff or after withdrawal/fail point leak outcome-related behavior.
+Using date_unregistration without cutoff,High,Unregistration date reveals dropout outcome/time.
+Using post-cutoff derived features,High,"Any feature computed using data after the chosen early-warning prediction point (e.g., end-of-course)."
+Random row split when same student appears across module-presentations,Medium,studentInfo has student-module-presentation rows; same id_student can appear multiple times. Group split by id_student may be needed depending on design.
+Assessment banked/late submission handling,Medium,is_banked and missing scores need careful interpretation; do not impute outcome-bearing fields blindly.
+Temporal leakage in target definition,Medium,"If predicting ""at risk at week 4"", features must only use weeks 0-4."

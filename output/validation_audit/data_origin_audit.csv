@@ -1,0 +1,13 @@
+check,value
+Total rows,50000
+Original rows (Data_Origin=Original),1000
+Augmented rows (Data_Origin=Synthetic_Augmented),49000
+Unique Student_ID values,50000
+Rows per Student_ID distribution,"{""1"": 50000}"
+Student_IDs appearing in multiple origins,0
+Unique Student_Name values,49396
+Duplicate Name+Dept+Year+Semester+Academic_Year combos,29
+Exact feature-row duplicates (excluding ID/Name/Origin),0
+Shared feature fingerprints between Original and Augmented,0
+Academic year values,"{""2026-27"": 50000}"
+Conclusion,"Dataset contains 1,000 Original + 49,000 Synthetic_Augmented rows. Each row has a unique Student_ID and no exact feature fingerprint overlap between Original and Augmented; this suggests augmentation generated distinct synthetic records (not row copies) but they may follow learned/template distributions. No reliable original-student group key links augmented rows back to a specific original student record."

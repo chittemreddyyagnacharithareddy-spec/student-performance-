@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #1e293b;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        .risk {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .safe {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Prediction History</h2>
+
+    <a href="/">← Back to Dashboard</a>
+    <a href="/export-predictions"
+   style="display:inline-block;
+   padding:10px 15px;
+   background:#16a34a;
+   color:white;
+   text-decoration:none;
+   border-radius:6px;
+   margin:10px 0;">
+   Download CSV
+</a>
+    <a href="/export-predictions"
+   style="display:inline-block;
+   padding:10px 15px;
+   background:#16a34a;
+   color:white;
+   text-decoration:none;
+   border-radius:6px;
+   margin:10px 0;">
+   Download CSV
+</a>
+
+<div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+
+    <input
+        type="text"
+        id="studentSearch"
+        placeholder="Search Student ID or Name..."
+        onkeyup="filterPredictions()"
+        style="padding:12px; border:1px solid #ccc; border-radius:6px; flex:1;"
+    >
+
+    <select
+        id="statusFilter"
+        onchange="filterPredictions()"
+        style="padding:12px; border:1px solid #ccc; border-radius:6px;"
+    >
+        <option value="ALL">All Predictions</option>
+        <option value="AT RISK">AT RISK</option>
+        <option value="NOT AT RISK">NOT AT RISK</option>
+    </select>
+
+</div>
+
+<div style="margin: 15px 0;">
+
+    <label><b>Sort by Risk Probability:</b></label>
+
+    <select id="riskSort" onchange="sortPredictions()">
+        <option value="default">Latest Predictions</option>
+        <option value="high">Highest Risk First</option>
+        <option value="low">Lowest Risk First</option>
+    </select>
+
+</div>
+    <table id="predictionTable">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Predicted Status</th>
+                <th>Risk Probability</th>
+                <th>Model</th>
+                <th>Prediction Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in history %}
+            <tr>
+                <td>{{ item['student_id'] }}</td>
+                <td>{{ item['student_name'] }}</td>
+
+                <td class="{% if item['predicted_status'] == 'AT RISK' %}risk{% else %}safe{% endif %}">
+                    {{ item['predicted_status'] }}
+                </td>
+
+                <td>{{ item['risk_probability'] }}%</td>
+                <td>{{ item['model_name'] }}</td>
+                <td>{{ item['created_at'] }}</td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6">No prediction history available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
+
+<script>
+function filterPredictions() {
+
+    const search = document
+        .getElementById("studentSearch")
+        .value.toLowerCase();
+
+    const status = document
+        .getElementById("statusFilter")
+        .value;
+
+    const table = document.getElementById("predictionTable");
+    const rows = table.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+
+        const studentId = row.cells[0]?.textContent.toLowerCase() || "";
+        const studentName = row.cells[1]?.textContent.toLowerCase() || "";
+        const predictedStatus = row.cells[2]?.textContent.trim().toUpperCase() || "";
+
+        const matchesSearch =
+            studentId.includes(search) ||
+            studentName.includes(search);
+
+        const matchesStatus =
+            status === "ALL" || predictedStatus === status;
+
+        row.style.display =
+            matchesSearch && matchesStatus ? "" : "none";
+    });
+}
+
+function sortPredictions() {
+
+    const table = document.getElementById("predictionTable");
+    const tbody = table.querySelector("tbody");
+
+    const sortValue = document.getElementById("riskSort").value;
+
+    const rows = Array.from(tbody.querySelectorAll("tr"));
+
+    rows.sort((a, b) => {
+
+        const riskA = parseFloat(a.cells[3]?.textContent) || 0;
+        const riskB = parseFloat(b.cells[3]?.textContent) || 0;
+
+        if (sortValue === "high") {
+            return riskB - riskA;
+        }
+
+        if (sortValue === "low") {
+            return riskA - riskB;
+        }
+
+        return 0;
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+}
+
+</script>
+</body>
+

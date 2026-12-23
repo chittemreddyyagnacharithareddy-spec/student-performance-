@@ -1,0 +1,39 @@
+feature,source,description,model_input
+code_module,studentInfo.csv,Code Module,No
+code_presentation,studentInfo.csv,Code Presentation,No
+id_student,studentInfo.csv,Id Student,No
+gender,studentInfo.csv / courses.csv / studentRegistration.csv,Gender,Yes
+region,studentInfo.csv / courses.csv / studentRegistration.csv,Region,Yes
+highest_education,studentInfo.csv / courses.csv / studentRegistration.csv,Highest Education,Yes
+imd_band,studentInfo.csv / courses.csv / studentRegistration.csv,Imd Band,Yes
+age_band,studentInfo.csv / courses.csv / studentRegistration.csv,Age Band,Yes
+num_of_prev_attempts,studentInfo.csv / courses.csv / studentRegistration.csv,Num Of Prev Attempts,Yes
+studied_credits,studentInfo.csv / courses.csv / studentRegistration.csv,Studied Credits,Yes
+disability,studentInfo.csv / courses.csv / studentRegistration.csv,Disability,Yes
+registration_date,studentInfo.csv / courses.csv / studentRegistration.csv,Registration date relative to module start,Yes
+module_presentation_length,studentInfo.csv / courses.csv / studentRegistration.csv,Module Presentation Length,Yes
+assessments_due_by_week4,studentAssessment.csv + assessments.csv,Assessments Due By Week4,Yes
+assessments_submitted_by_week4,studentAssessment.csv + assessments.csv,Assessments Submitted By Week4,Yes
+assessments_submitted_on_time_by_week4,studentAssessment.csv + assessments.csv,Assessments Submitted On Time By Week4,Yes
+avg_score_by_week4,studentAssessment.csv + assessments.csv,Mean eligible TMA/CMA score by Week 4,Yes
+min_score_by_week4,studentAssessment.csv + assessments.csv,Min Score By Week4,Yes
+max_score_by_week4,studentAssessment.csv + assessments.csv,Max Score By Week4,Yes
+std_score_by_week4,studentAssessment.csv + assessments.csv,Std Score By Week4,Yes
+avg_days_early_submission_week4,studentAssessment.csv + assessments.csv,Avg Days Early Submission Week4,Yes
+total_weight_submitted_by_week4,studentInfo.csv / courses.csv / studentRegistration.csv,Total Weight Submitted By Week4,Yes
+weighted_avg_score_by_week4,studentAssessment.csv + assessments.csv,Weighted mean eligible assessment score,Yes
+score_below_40_count_by_week4,studentAssessment.csv + assessments.csv,Score Below 40 Count By Week4,Yes
+score_below_50_count_by_week4,studentAssessment.csv + assessments.csv,Score Below 50 Count By Week4,Yes
+submission_rate_by_week4,studentAssessment.csv + assessments.csv,Submitted assessments divided by assessments due by Week 4,Yes
+vle_total_clicks_week4,studentVle.csv,Total VLE clicks by Week 4; engagement proxy,Yes
+vle_active_days_week4,studentVle.csv,Distinct VLE activity days by Week 4,Yes
+vle_active_sites_week4,studentVle.csv,Distinct VLE sites accessed by Week 4,Yes
+vle_max_clicks_single_day_site_week4,studentVle.csv,Vle Max Clicks Single Day Site Week4,Yes
+vle_clicks_prestart,studentVle.csv,Vle Clicks Prestart,Yes
+vle_clicks_last7_days_week4,studentVle.csv,Vle Clicks Last7 Days Week4,Yes
+vle_first_active_day,studentVle.csv,Vle First Active Day,Yes
+vle_last_active_day,studentVle.csv,Vle Last Active Day,Yes
+vle_max_clicks_single_day_week4,studentVle.csv,Vle Max Clicks Single Day Week4,Yes
+vle_avg_clicks_per_active_day_week4,studentVle.csv,Vle Avg Clicks Per Active Day Week4,Yes
+vle_activity_span_days,studentVle.csv,Vle Activity Span Days,Yes
+At_Risk,studentInfo.csv final_result,Target: Fail/Withdrawn=1; Pass/Distinction=0,No

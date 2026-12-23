@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        nav {
+            background: white;
+            padding: 16px 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .note {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+            color: #1d4ed8;
+            margin-top: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #sample_message {
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Subject Marks */
+
+        .subject-section {
+            grid-column: 1 / -1;
+        }
+
+        .subject-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 18px;
+            margin: 15px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .subject-row button {
+            margin-top: 5px;
+        }
+
+        .remove-subject {
+            background: #dc2626;
+        }
+
+        .remove-subject:hover {
+            background: #b91c1c;
+        }
+
+        #add-subject {
+            background: #15803d;
+        }
+
+        #add-subject:hover {
+            background: #166534;
+        }
+
+        .subject-total {
+            background: #eff6ff;
+            font-weight: bold;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            font-size: 17px;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid,
+            .subject-row {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                grid-column: 1;
+            }
+
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            header, nav {
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 10px 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Performance Early Warning System</h1>
+    <p>Machine Learning Prediction Module</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/predict">Predict Performance</a>
+    <a href="/students">Students</a>
+    <a href="/teacher-dashboard">Teacher Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <h2>Student Performance Prediction</h2>
+
+    <p class="description">
+        Enter student details and academic learning information
+        available up to the end of Week 4.
+    </p>
+
+    <!-- OULAD Sample Student Selection -->
+
+    <div class="note">
+
+        <h3>Load Sample OULAD Student</h3>
+
+        <p>
+            Select a genuine student record from the OULAD dataset.
+            Academic ML features will be filled automatically.
+        </p>
+
+        <select id="sample_student">
+            <option value="">-- Select Sample Student --</option>
+
+            {% for student in sample_students %}
+            <option value="{{ student.index }}">
+                Student {{ student.student_id }}
+                | Module {{ student.module }}
+                | {{ student.presentation }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="button" id="load_sample">
+            Load Student Data
+        </button>
+
+        <p id="sample_message"></p>
+
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong>
+        Use only information available up to Week 4.
+        Do not enter final examination marks or future activity.
+        VLE clicks indicate online learning engagement, not actual
+        attendance or study hours.
+    </div>
+
+    <!-- Error Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="error">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Prediction Form -->
+
+    <form action="{{ url_for('predict') }}"
+          method="POST"
+          id="prediction-form">
+
+        <div class="form-grid">
+
+            <!-- 1. Student Information -->
+
+            <h3 class="section-title">1. Student Information</h3>
+
+            <div class="field">
+                <label>Student ID *</label>
+                <input type="text" name="student_id"
+                       placeholder="Enter Student ID" required>
+            </div>
+
+            <div class="field">
+                <label>Student Name *</label>
+                <input type="text" name="student_name"
+                       placeholder="Enter Student Name" required>
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <input type="text" name="department"
+                       placeholder="Example: Computer Science">
+            </div>
+
+            <div class="field">
+                <label>Course</label>
+                <input type="text" name="course"
+                       placeholder="Enter Course Name">
+            </div>
+
+            <div class="field">
+                <label>Academic Year</label>
+                <input type="text" name="academic_year"
+                       placeholder="Example: 2026-2027">
+            </div>
+
+            <div class="field">
+                <label>Year of Study</label>
+                <select name="year_of_study">
+                    <option value="">Select Year</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Semester</label>
+                <input type="text" name="semester"
+                       placeholder="Example: 6">
+            </div>
+
+            <div class="field">
+                <label>Section</label>
+                <input type="text" name="section"
+                       placeholder="Example: A">
+            </div>
+
+            <!-- 2. Personal Information -->
+
+            <h3 class="section-title">2. Personal Information</h3>
+
+            <div class="field">
+                <label>Gender</label>
+                <select name="personal_gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">
+                        Prefer not to say
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Date of Birth</label>
+                <input type="date" name="date_of_birth">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="student@example.com">
+            </div>
+
+            <div class="field">
+                <label>Parent / Guardian Name</label>
+                <input type="text" name="guardian_name"
+                       placeholder="Enter Guardian Name">
+            </div>
+
+            <div class="field">
+                <label>Parent / Guardian Contact</label>
+                <input type="tel" name="guardian_contact"
+                       placeholder="Enter Contact Number">
+            </div>
+
+            <!-- 3. Previous Academic Details -->
+
+            <h3 class="section-title">
+                3. Previous Academic Details
+            </h3>
+
+            <div class="field">
+                <label>Previous Semester GPA</label>
+                <input type="number"
+                       name="previous_semester_gpa"
+                       min="0" max="10" step="0.01"
+                       placeholder="Example: 8.25">
+            </div>
+
+            <div class="field">
+                <label>Previous Semester Result</label>
+                <select name="previous_semester_result">
+                    <option value="">Select Result</option>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                    <option value="Distinction">Distinction</option>
+                    <option value="Supplementary">Supplementary</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Number of Backlogs</label>
+                <input type="number"
+                       name="number_of_backlogs"
+                       min="0" step="1"
+                       placeholder="Enter Backlog Count">
+            </div>
+
+            <!-- 4. Subject-wise Academic Marks -->
+
+            <h3 class="section-title">
+                4. Subject-wise Academic Marks
+            </h3>
+
+            <div class="subject-section">
+
+                <p class="description">
+                    Enter actual marks obtained by the student
+                    in each subject.
+                </p>
+
+                <div class="note">
+                    Maximum marks distribution:
+                    <strong>25 + 5 + 70 = 100</strong>.
+                    Total marks are calculated automatically.
+                </div>
+
+                <div id="subject-container">
+
+                    <div class="subject-row">
+
+                        <div class="field">
+                            <label>Subject Name</label>
+                            <input type="text"
+                                   name="subject_name[]"
+                                   placeholder="Example: Mathematics">
+                        </div>
+
+                        <div class="field">
+                            <label>Internal Marks (25)</label>
+                            <input type="number"
+                                   name="internal_marks[]"
+                                   min="0" max="25" step="0.01"
+                                   placeholder="Out of 25">
+                        </div>
+
+                        <div class="field">
+                            <label>Assignment Marks (5)</label>
+                            <input type="number"
+                                   name="assignment_marks[]"
+                                   min="0" max="5" step="0.01"
+                                   placeholder="Out of 5">
+                        </div>
+
+                        <div class="field">
+                            <label>External Marks (70)</label>
+                            <input type="number"
+                                   name="external_marks[]"
+                                   min="0" max="70" step="0.01"
+                                   placeholder="Out of 70">
+                        </div>
+
+                        <div class="field">
+                            <label>Total Marks (100)</label>
+                            <input type="number"
+                                   name="total_marks[]"
+                                   class="subject-total"
+                                   readonly>
+                        </div>
+
+                        <div class="field">
+                            <label>Maximum Marks</label>
+                            <input type="number"
+                                   name="max_marks[]"
+                                   value="100"
+                                   readonly>
+                        </div>
+
+                        <button type="button"
+                                class="remove-subject"
+                                onclick="removeSubject(this)">
+                            Remove Subject
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="add-subject">
+                    + Add Another Subject
+                </button>
+
+                <p class="help-text">
+                    Add one row for each subject. Leave the subject
+                    row empty if you do not want to enter subject marks.
+                </p>
+
+            </div>
+
+            <!-- 5. Categorical ML Features -->
+
+            <h3 class="section-title">
+                5. Categorical ML Features
+            </h3>
+
+            {% for feature in categorical_features %}
+
+            <div class="field">
+
+                <label>
+                    {{ feature.replace('_', ' ').title() }}
+                </label>
+
+                <select name="{{ feature }}">
+
+                    <option value="">
+                        Select {{ feature.replace('_', ' ') }}
+                    </option>
+
+                    {% for option in categorical_options[feature] %}
+                    <option value="{{ option }}">
+                        {{ option }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            {% endfor %}
+
+            <!-- 6. Numeric ML Features -->
+
+            <h3 class="section-title">
+                6. Numeric ML Features
+            </h3>
+
+            {% for feature in numeric_features %}
+
+            <div class="field">
+
+                <label>
+                    {{ feature.replace('_', ' ').title() }}
+                </label>
+
+                <input type="number"
+                       step="any"
+                       name="{{ feature }}"
+                       placeholder="Enter {{ feature.replace('_', ' ') }}">
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="help-text">
+            * Required fields. Personal, guardian and subject marks
+            are collected separately from the existing OULAD model
+            features. The Random Forest prediction uses the existing
+            34 OULAD model features only.
+        </p>
+
+        <button type="submit" class="submit-button">
+            Predict Student Risk
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+// ======================================
+// 1. LOAD OULAD SAMPLE STUDENT
+// ======================================
+
+document.getElementById("load_sample").addEventListener(
+    "click",
+    async function () {
+
+        const selectedIndex =
+            document.getElementById("sample_student").value;
+
+        const message =
+            document.getElementById("sample_message");
+
+        const button =
+            document.getElementById("load_sample");
+
+        if (selectedIndex === "") {
+            message.textContent =
+                "Please select a sample student first.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Loading...";
+
+        message.textContent =
+            "Loading genuine OULAD student data...";
+
+        try {
+
+            const response = await fetch(
+                `/sample-student/${selectedIndex}`
+            );
+
+            const responseText = await response.text();
+
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch {
+    throw new Error(
+        "Server returned HTML instead of JSON. HTTP Status: " +
+        response.status
+    );
+}
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Unable to load student."
+                );
+            }
+
+            document.querySelector(
+                '[name="student_id"]'
+            ).value = data.student_id;
+
+            for (
+                const [feature, value]
+                of Object.entries(data.features)
+            ) {
+
+                const field = document.querySelector(
+                    `[name="${feature}"]`
+                );
+
+                if (field) {
+                    field.value =
+                        value === null ? "" : value;
+                }
+            }
+
+            message.textContent =
+                "OULAD data loaded successfully! " +
+                "Enter student name and personal details.";
+
+        } catch (error) {
+
+            message.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Load Student Data";
+
+        }
+
+    }
+);
+
+
+// ======================================
+// 2. ADD ANOTHER SUBJECT
+// ======================================
+
+document.getElementById("add-subject")
+.addEventListener("click", function () {
+
+    const container =
+        document.getElementById("subject-container");
+
+    const row = document.createElement("div");
+
+    row.className = "subject-row";
+
+    row.innerHTML = `
+        <div class="field">
+            <label>Subject Name</label>
+            <input type="text"
+                   name="subject_name[]"
+                   placeholder="Enter Subject Name">
+        </div>
+
+        <div class="field">
+            <label>Internal Marks (25)</label>
+            <input type="number"
+                   name="internal_marks[]"
+                   min="0" max="25" step="0.01"
+                   placeholder="Out of 25">
+        </div>
+
+        <div class="field">
+            <label>Assignment Marks (5)</label>
+            <input type="number"
+                   name="assignment_marks[]"
+                   min="0" max="5" step="0.01"
+                   placeholder="Out of 5">
+        </div>
+
+        <div class="field">
+            <label>External Marks (70)</label>
+            <input type="number"
+                   name="external_marks[]"
+                   min="0" max="70" step="0.01"
+                   placeholder="Out of 70">
+        </div>
+
+        <div class="field">
+            <label>Total Marks (100)</label>
+            <input type="number"
+                   name="total_marks[]"
+                   class="subject-total"
+                   readonly>
+        </div>
+
+        <div class="field">
+            <label>Maximum Marks</label>
+            <input type="number"
+                   name="max_marks[]"
+                   value="100"
+                   readonly>
+        </div>
+
+        <button type="button"
+                class="remove-subject"
+                onclick="removeSubject(this)">
+            Remove Subject
+        </button>
+    `;
+
+    container.appendChild(row);
+
+});
+
+
+// ======================================
+// 3. AUTOMATIC TOTAL CALCULATION
+// ======================================
+
+document.getElementById("subject-container")
+.addEventListener("input", function (event) {
+
+    const allowedFields = [
+        "internal_marks[]",
+        "assignment_marks[]",
+        "external_marks[]"
+    ];
+
+    if (!allowedFields.includes(event.target.name)) {
+        return;
+    }
+
+    const row = event.target.closest(".subject-row");
+
+    const internal = Number(
+        row.querySelector('[name="internal_marks[]"]').value
+    ) || 0;
+
+    const assignment = Number(
+        row.querySelector('[name="assignment_marks[]"]').value
+    ) || 0;
+
+    const external = Number(
+        row.querySelector('[name="external_marks[]"]').value
+    ) || 0;
+
+    const total = internal + assignment + external;
+
+    row.querySelector('[name="total_marks[]"]').value =
+        total.toFixed(2);
+
+});
+
+
+// ======================================
+// 4. REMOVE SUBJECT
+// ======================================
+
+function removeSubject(button) {
+
+    const container =
+        document.getElementById("subject-container");
+
+    if (container.children.length > 1) {
+
+        button.closest(".subject-row").remove();
+
+    } else {
+
+        alert("At least one subject row must remain.");
+
+    }
+
+}
+
+
+// ======================================
+// 5. SUBJECT MARKS VALIDATION
+// ======================================
+
+document.getElementById("prediction-form")
+.addEventListener("submit", function (event) {
+
+    const rows = document.querySelectorAll(".subject-row");
+
+    for (const row of rows) {
+
+        const subject = row.querySelector(
+            '[name="subject_name[]"]'
+        ).value.trim();
+
+        const internalInput = row.querySelector(
+            '[name="internal_marks[]"]'
+        );
+
+        const assignmentInput = row.querySelector(
+            '[name="assignment_marks[]"]'
+        );
+
+        const externalInput = row.querySelector(
+            '[name="external_marks[]"]'
+        );
+
+        const inputs = [
+            internalInput,
+            assignmentInput,
+            externalInput
+        ];
+
+        const hasMarks = inputs.some(
+            input => input.value.trim() !== ""
+        );
+
+        // Empty row is ignored
+
+        if (!subject && !hasMarks) {
+            continue;
+        }
+
+        if (!subject) {
+            event.preventDefault();
+            alert("Please enter the subject name.");
+            return;
+        }
+
+        for (const input of inputs) {
+
+            if (input.value.trim() === "") {
+                event.preventDefault();
+                alert(
+                    "Please enter all three marks for " + subject
+                );
+                input.focus();
+                return;
+            }
+
+            const value = Number(input.value);
+
+            if (!Number.isFinite(value) || value < 0) {
+                event.preventDefault();
+                alert("Invalid marks for " + subject);
+                input.focus();
+                return;
+            }
+
+        }
+
+        const internal = Number(internalInput.value);
+        const assignment = Number(assignmentInput.value);
+        const external = Number(externalInput.value);
+
+        if (internal > 25) {
+            event.preventDefault();
+            alert("Internal marks cannot exceed 25.");
+            internalInput.focus();
+            return;
+        }
+
+        if (assignment > 5) {
+            event.preventDefault();
+            alert("Assignment marks cannot exceed 5.");
+            assignmentInput.focus();
+            return;
+        }
+
+        if (external > 70) {
+            event.preventDefault();
+            alert("External marks cannot exceed 70.");
+            externalInput.focus();
+            return;
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+feature_source,candidate_input,suitability,leakage_risk
+studentInfo.csv,"gender, region, highest_education, imd_band, age_band, disability",Good (known at registration/start),Low
+studentInfo.csv,"num_of_prev_attempts, studied_credits",Good (known at start),Low
+studentRegistration.csv,date_registration; registration status before start; early unregistration flag (time-capped),Use with caution/time cutoff,Medium if using future unregistration info
+studentAssessment.csv + assessments.csv,"scores/submit timing/count for assessments due BEFORE prediction cutoff (e.g., first TMAs/CMAs); cumulative average so far",Very good for early warning if time-capped,"HIGH if using assessments due after cutoff, Exam, or full-course aggregates"
+studentVle.csv + vle.csv,"sum_click counts in early weeks (e.g., first N weeks), active days, activity-type engagement before cutoff",Good engagement proxy (early-window),HIGH if using full-course clicks including post-outcome period
+courses.csv,module_presentation_length (context only),Context feature / not predictive alone,Low
+studentInfo.csv,final_result,NOT an input feature,TARGET/OUTCOME LEAKAGE

@@ -1,0 +1,10 @@
+{
+    "method": "SHAP TreeExplainer",
+    "model": "Random Forest",
+    "target": "At_Risk",
+    "background_rows": 100,
+    "explained_rows": 200,
+    "features_explained": 64,
+    "top_feature": "numeric__submission_rate_by_week4",
+    "top_feature_mean_absolute_shap": 0.03882641594818719
+}

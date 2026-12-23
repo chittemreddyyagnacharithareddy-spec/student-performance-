@@ -1,0 +1,5 @@
+candidate_target,definition,pros,cons,recommended
+final_result == Withdrawn,Binary: 1 if Withdrawn else 0,Clear withdrawal-risk label; common in OULAD literature,Withdrawn may happen at different times; need cutoff to avoid using post-withdrawal behavior,Possible (with time-based cutoff)
+"final_result in {Withdrawn, Fail}",Binary: 1 if Withdrawn/Fail else 0,"Common ""at-risk"" definition; aligns with early warning",Mixes two outcomes; still needs temporal cutoff; Distinction/Pass treated as not-at-risk,Yes - common choice (define clearly)
+final_result == Fail,Binary: 1 if Fail else 0,Simple,Ignores Withdrawn students (also at-risk) and timing issues,Less preferred alone
+Early dropout by date (from date_unregistration),Binary: 1 if unregistered by chosen early cutoff,Truly early-warning oriented,Needs careful definition; unregistration date may be missing for completers,Good alternative if defined prospectively

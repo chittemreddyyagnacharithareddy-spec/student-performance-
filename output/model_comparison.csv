@@ -1,0 +1,6 @@
+rank,model,status,accuracy,precision,recall,f1_score,tn,fp,fn,tp,train_accuracy,train_precision,train_recall,train_f1_score,preprocessing
+1,Random Forest,ok,1.0,1.0,1.0,1.0,8068,0,0,1932,1.0,1.0,1.0,1.0,Median imputation + OneHotEncoder (no scaling; tree-based).
+2,XGBoost,ok,1.0,1.0,1.0,1.0,8068,0,0,1932,1.0,1.0,1.0,1.0,Median imputation + OneHotEncoder (no scaling; tree/boosting-based).
+3,Decision Tree,ok,0.9985,0.9958613554061045,0.9963768115942029,0.9961190168175937,8060,8,7,1925,1.0,1.0,1.0,1.0,Median imputation + OneHotEncoder (no scaling; tree-based).
+4,Logistic Regression,ok,0.9437,0.8578149503397805,0.8493788819875776,0.8535760728218466,7796,272,291,1641,0.942125,0.8523629735711495,0.8471790890269151,0.8497631254461678,Median imputation + StandardScaler + OneHotEncoder (scaled linear model).
+5,Support Vector Machine,ok,0.943,0.8546875,0.8493788819875776,0.8520249221183801,7789,279,291,1641,0.9423,0.852405721716515,0.8482142857142857,0.850304838500454,Median imputation + StandardScaler + OneHotEncoder (LinearSVC; linear SVM chosen for 40k-row scalability).

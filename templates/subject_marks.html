@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Marks Entry</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        nav {
+            background: #172554;
+            padding: 18px 5%;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #172554;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/predict">Predict Performance</a>
+    <a href="/students">Students</a>
+    <a href="/teacher-dashboard">Teacher Dashboard</a>
+    <a href="/subject-marks">Subject Marks</a>
+</nav>
+
+<div class="container">
+
+    <h1>Subject Marks Management</h1>
+
+    <p class="subtitle">
+        Enter and manage individual student subject assessment marks.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+
+        <h2 style="margin-bottom:22px;">Add Subject Marks</h2>
+
+        <form method="POST" action="{{ url_for('subject_marks') }}">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Select Student *</label>
+
+                    <select name="student_record_id" required>
+                        <option value="">Choose Student</option>
+
+                        {% for student in students %}
+                            <option value="{{ student['id'] }}">
+                                {{ student['student_name'] }}
+                                ({{ student['student_id'] }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Subject Name *</label>
+                    <input
+                        type="text"
+                        name="subject_name"
+                        placeholder="Example: Mathematics"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Semester *</label>
+                    <input
+                        type="text"
+                        name="semester"
+                        placeholder="Example: Semester 5"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Internal Marks *</label>
+                    <input
+                        type="number"
+                        name="internal_marks"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Assignment Marks *</label>
+                    <input
+                        type="number"
+                        name="assignment_marks"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>External Marks *</label>
+                    <input
+                        type="number"
+                        name="external_marks"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Total Marks *</label>
+                    <input
+                        type="number"
+                        name="total_marks"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Maximum Marks *</label>
+                    <input
+                        type="number"
+                        name="max_marks"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Save Subject Marks
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2 style="margin-bottom:20px;">Saved Subject Marks</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Internal</th>
+                        <th>Assignment</th>
+                        <th>External</th>
+                        <th>Total</th>
+                        <th>Maximum</th>
+                        <th>Percentage</th>
+                        <th>Subject Status</th>
+                        <th>Lecture Videos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in marks_records %}
+
+                    <tr>
+                        <td>{{ record['student_id'] }}</td>
+                        <td>{{ record['student_name'] }}</td>
+                        <td>{{ record['subject_name'] }}</td>
+                        <td>{{ record['semester'] }}</td>
+                        <td>{{ record['internal_marks'] }}</td>
+                        <td>{{ record['assignment_marks'] }}</td>
+                        <td>{{ record['external_marks'] }}</td>
+                        <td>{{ record['total_marks'] }}</td>
+                        <td>{{ record['max_marks'] }}</td>
+                        <td>
+    {{ "%.2f"|format(
+        (record['total_marks'] / record['max_marks']) * 100
+    ) }}%
+</td>
+
+<td>
+    {% set percentage =
+        (record['total_marks'] / record['max_marks']) * 100
+    %}
+
+    {% if percentage < 40 %}
+        <span style="color:#dc2626;font-weight:bold;">
+            WEAK
+        </span>
+    {% elif percentage < 60 %}
+        <span style="color:#d97706;font-weight:bold;">
+            NEEDS IMPROVEMENT
+        </span>
+    {% else %}
+        <span style="color:#16a34a;font-weight:bold;">
+            SATISFACTORY
+        </span>
+    {% endif %}
+</td>
+
+<td>
+    {% if percentage < 60 %}
+        <a
+            href="https://www.youtube.com/results?search_query={{ (record['subject_name'] ~ ' beginner lecture tutorial')|urlencode }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Watch Learning Videos
+        </a>
+    {% else %}
+        No recommendation needed
+    {% endif %}
+</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="12" style="text-align:center;">
+                            No subject marks available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

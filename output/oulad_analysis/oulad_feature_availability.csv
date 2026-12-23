@@ -1,0 +1,8 @@
+item,available,evidence
+Attendance (daily/class attendance %),No (not directly provided),"No attendance table/column in OULAD. VLE click logs exist (studentVle.csv) which can be used as engagement proxy, not actual attendance."
+Study hours,No (not directly provided),"No study-hours field. Possible weak proxies: sum_click and date-span of VLE activity (engagement), but not study hours."
+Internal assessment marks,Partial/Yes (assessment scores),"studentAssessment.csv has score, date_submitted, is_banked; assessments.csv defines assessment_type (TMA/CMA/Exam), date, weight. TMAs/CMAs can act as internal/continuous assessments; Exam is final assessment."
+Demographics/background,Yes,"studentInfo.csv: gender, region, highest_education, imd_band, age_band, disability, num_of_prev_attempts, studied_credits."
+Academic performance/progress,Yes,studentAssessment.csv scores + assessments metadata; final_result in studentInfo.csv; registration/unregistration timing.
+Engagement/behavior,Yes,studentVle.csv (daily sum_click by site/date) and vle.csv activity types.
+Final outcome / pass-fail,Yes,studentInfo.csv final_result values include Pass/Fail/Withdrawn/Distinction (per OULAD).

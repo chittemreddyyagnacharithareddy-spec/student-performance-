@@ -1,0 +1,8 @@
+file,description,rows,rows_read,columns,column_names,total_missing_cells,full_row_duplicate_count,key_duplicate_count,size_bytes
+assessments.csv,"Assessments per module-presentation (type TMA/CMA/Exam, date, weight).",206,206,6,"code_module, code_presentation, id_assessment, assessment_type, date, weight",0,0,0,8211
+courses.csv,"Module presentation metadata (module code, presentation code, length).",22,22,3,"code_module, code_presentation, module_presentation_length",0,0,0,526
+studentAssessment.csv,"Student assessment submissions/scores (date_submitted, is_banked, score).",173912,173912,5,"id_assessment, id_student, date_submitted, is_banked, score",0,0,0,5690483
+studentInfo.csv,Student demographics + registration context + final_result (key outcome table).,32593,32593,12,"code_module, code_presentation, id_student, gender, region, highest_education, imd_band, age_band, num_of_prev_attempts, studied_credits, disability, final_result",0,0,0,3462763
+studentRegistration.csv,Registration/unregistration dates per student-module-presentation.,32593,32593,5,"code_module, code_presentation, id_student, date_registration, date_unregistration",0,0,0,1132550
+studentVle.csv,Student VLE click interactions by date and site (sum_click). Large log table.,10655280,10655280,6,"code_module, code_presentation, id_student, id_site, date, sum_click",0,787170,2195960,453836331
+vle.csv,"VLE materials/pages (activity type, week availability).",6364,6364,6,"id_site, code_module, code_presentation, activity_type, week_from, week_to",0,0,0,270612

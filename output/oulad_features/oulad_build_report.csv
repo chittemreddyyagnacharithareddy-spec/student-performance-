@@ -1,0 +1,10 @@
+check,value
+studentVle total rows,10655280
+studentVle full-row duplicate rows (extra copies),787170
+"studentVle duplicate key rows (extra rows beyond first per module,presentation,student,site,date)",2195960
+Handling decision,"No blind deletion. Duplicate-key rows were aggregated by summing sum_click per (code_module,code_presentation,id_student,id_site,date) before week-4 feature aggregation. This preserves total interaction volume; full-row duplicates are also absorbed by this sum-aggregation. Original CSV not modified."
+Cutoff,End of Week 4 = day <= 28 (days relative to module-presentation start; day 0 = start). Pre-start activity (date < 0) included as <= cutoff.
+Exam exclusion,All Exam assessments excluded. Only TMA/CMA used.
+Post-cutoff exclusion,Only assessments with due date <= 28 and submissions with date_submitted <= 28 used. VLE clicks filtered to date <= 28. Unregistration only used as unregistered_by_week4 (<=28).
+Target definition,"At_Risk=1 if final_result in {Fail, Withdrawn}; At_Risk=0 if final_result in {Pass, Distinction}. final_result not used as input."
+Records with missing target,0

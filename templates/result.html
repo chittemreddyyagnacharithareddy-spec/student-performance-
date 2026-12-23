@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Prediction Result</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        nav {
+            background: white;
+            padding: 16px 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #00000010;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 30px;
+            margin: 25px 0;
+            background: #eff6ff;
+            border-radius: 12px;
+        }
+
+        .status {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 18px 0;
+        }
+
+        .risk {
+            color: #dc2626;
+        }
+
+        .safe {
+            color: #16a34a;
+        }
+
+        .probability {
+            font-size: 38px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-top: 10px;
+        }
+
+        .details {
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .details p {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 8px 0;
+        }
+
+        .analysis-card {
+            background: #f8fafc;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .indicator {
+            background: white;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .observation {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .recommendation {
+            background: #ecfdf5;
+            padding: 14px;
+            margin: 12px 0;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .note {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-top: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .btn.secondary {
+            background: #475569;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            nav {
+                padding: 14px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 10px 5px 0;
+            }
+
+            .probability {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Performance Early Warning System</h1>
+    <p>Machine Learning Prediction Result</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/predict">Predict Performance</a>
+    <a href="/students">Students</a>
+</nav>
+
+<div class="container">
+
+    <h2>Prediction Result</h2>
+
+    <div class="result-card">
+
+        <h3>Predicted Academic Outcome</h3>
+
+        {% if prediction.predicted_status == 'AT RISK' %}
+            <div class="status risk">AT RISK</div>
+            <p>Student is predicted to be at risk of poor academic performance.</p>
+        {% else %}
+            <div class="status safe">NOT AT RISK</div>
+            <p>Student is predicted to be not at risk based on the model's classification.</p>
+        {% endif %}
+
+        <p><strong>At-Risk Probability</strong></p>
+
+        <div class="probability">
+            {{ "%.2f"|format(risk_probability) }}%
+        </div>
+
+        <p>Binary classification uses a 50% probability decision threshold.</p>
+
+    </div>
+
+    <div class="details">
+
+        <h3>Student Information</h3>
+
+        <p><strong>Student ID:</strong> {{ student_id }}</p>
+
+        <p><strong>Student Name:</strong> {{ student_name }}</p>
+
+        <p>
+            <strong>Prediction Model:</strong>
+            {{ prediction.model_name }}
+        </p>
+
+    </div>
+
+    <div class="analysis-card">
+
+        <h3>Individual Student Risk Analysis</h3>
+
+        <p>
+            <strong>Risk Band:</strong>
+            <span class="risk-level">{{ risk_level }}</span>
+        </p>
+
+        {% if risk_level == 'HIGH' %}
+            <p>High risk: Student requires immediate academic attention and regular monitoring.</p>
+        {% elif risk_level == 'MODERATE' %}
+            <p>Moderate risk: Student may benefit from additional academic guidance and periodic monitoring.</p>
+        {% else %}
+            <p>Low risk: Student is showing a relatively lower predicted risk. Continue regular monitoring.</p>
+        {% endif %}
+
+        <p class="note">
+            Risk bands: LOW (below 40%), MODERATE (40% to below 70%),
+            HIGH (70% and above).
+        </p>
+
+        <h3>Academic Indicators</h3>
+
+        <p>
+            The following indicators represent student performance
+            and learning engagement during the first four weeks.
+        </p>
+
+        {% for item in explanation.explanations %}
+
+            <div class="indicator">
+
+                <strong>
+                    {{ item.feature | replace('_', ' ') | title }}
+                </strong>
+
+                {% if item.value is not none %}
+
+                    <p>
+                        <strong>Student Value:</strong>
+                        {{ item.value }}
+                    </p>
+
+                    <p>
+                        <strong>Dataset Median:</strong>
+                        {{ item.median }}
+                    </p>
+
+                    <p class="observation">
+                        <strong>Observation:</strong>
+                        {{ item.comparison }}
+                    </p>
+
+                {% else %}
+
+                    <p>Indicator value is not available.</p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>No academic indicators available for this prediction.</p>
+
+        {% endfor %}
+
+        <h3>Teacher Intervention Recommendations</h3>
+
+        {% for recommendation in explanation.recommendations %}
+
+            <div class="recommendation">
+                {{ recommendation }}
+            </div>
+
+        {% else %}
+
+            <p>No specific recommendations available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="note">
+
+        This is a machine learning-based early warning prediction,
+        not a confirmed examination result. Teachers should review
+        the student's academic progress before making decisions.
+
+        Academic indicators are compared with dataset medians and
+        should not be interpreted as proven causes of risk.
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/predict" class="btn">New Prediction</a>
+
+        <a href="/students" class="btn secondary">View Students</a>
+
+        <a href="/" class="btn secondary">Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+column,missing_count,missing_pct
+imd_band,1027,3.73
+avg_score_by_week4,7913,28.76
+min_score_by_week4,7913,28.76
+max_score_by_week4,7913,28.76
+std_score_by_week4,7913,28.76
+avg_days_early_submission_week4,7907,28.74
+weighted_avg_score_by_week4,7913,28.76
+submission_rate_by_week4,4988,18.13
+vle_first_active_day,898,3.26
+vle_last_active_day,898,3.26

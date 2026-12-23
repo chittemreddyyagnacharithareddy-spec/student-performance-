@@ -1,0 +1,10 @@
+limitation,detail
+Synthetic/augmented dominance,"49,000 of 50,000 rows are Synthetic_Augmented (98%). Only 1,000 Original rows exist. Model performance is dominated by synthetic-data patterns."
+No real-world independent test set,"There is no external/independent real student cohort. The 'Original' 1,000 rows may themselves be seed/template records used for augmentation generation."
+Augmentation leakage risk,"Even with no exact row duplicates, augmented rows likely follow the same generative rules/distribution as originals; random splits overestimate generalization."
+Label construction is rule-based/deterministic,"At_Risk_Flag is deterministically determined by Risk_Level/Early_Warning_Alert (and their combo with Performance_Category). This makes the label a proxy/rule outcome, not an independently observed real-world event."
+Near-perfect separability suggests synthetic label structure,"Tree models achieve ~100% accuracy on leakage-safe features, indicating the label is highly separable from in-semester features in this synthetic dataset; unlikely to hold on messy real data."
+No temporal validation,All records are Academic_Year 2026-27 with no time-based holdout. Real early-warning systems require future-cohort/next-semester validation.
+Small real-only sample,"Original-only evaluation uses 1,000 rows (800 train / 200 test), which is too small for stable performance estimates (high variance)."
+No external validity,Results cannot be claimed as real-world accuracy without independent real student data from a different cohort/institution/time period.
+Possible target proxy through correlated features,Features like CGPA/attendance/backlogs/assessment averages are strongly correlated with at-risk status; they may act as proxies for the same underlying rule used to construct labels.

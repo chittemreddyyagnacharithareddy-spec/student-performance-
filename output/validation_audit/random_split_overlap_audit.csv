@@ -1,0 +1,11 @@
+check,value
+Random split train rows,40000
+Random split test rows,10000
+Train Original rows,800
+Train Augmented rows,39200
+Test Original rows,200
+Test Augmented rows,9800
+Overlapping Student_IDs between train/test,0
+Overlapping Student_Names between train/test,141
+Same-origin-only? (both contain Original and Augmented),True
+Interpretation,"No Student_ID overlap (IDs are unique per row). However, train and test both contain a mix of Original and Synthetic_Augmented records. Because augmented records were generated from the original distribution/seed patterns, random row-level splitting can overestimate performance (augmentation leakage / distribution memorization), even without exact row duplicates."

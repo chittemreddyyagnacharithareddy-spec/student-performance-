@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Intervention Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #1e3a8a;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .update-button {
+            margin-top: 8px;
+            background: #15803d;
+        }
+
+        .update-button:hover {
+            background: #166534;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .status-form {
+            min-width: 180px;
+        }
+
+        .status-form select,
+        .status-form textarea {
+            margin-bottom: 7px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Teacher Intervention Management</h1>
+
+    <div class="nav">
+        <a href="/">Dashboard</a>
+        <a href="/predict">Predict Performance</a>
+        <a href="/students">Students</a>
+        <a href="/teacher-dashboard">Teacher Dashboard</a>
+        <a href="/subject-marks">Subject Marks</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {% if category == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+
+        <h2>Assign New Intervention</h2>
+
+        <form method="POST" action="{{ url_for('interventions') }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Student *</label>
+
+                    <select name="student_record_id" required>
+                        <option value="">Choose Student</option>
+
+                        {% for student in students %}
+                            <option value="{{ student.id }}">
+                                {{ student.student_id }} - {{ student.student_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Subject Name</label>
+                    <input type="text"
+                           name="subject_name"
+                           placeholder="e.g. Mathematics">
+                </div>
+
+                <div>
+                    <label>Intervention Type *</label>
+
+                    <select name="intervention_type" required>
+                        <option value="">Select Type</option>
+                        <option value="Academic Mentoring">Academic Mentoring</option>
+                        <option value="Extra Classes">Extra Classes</option>
+                        <option value="Assignment Support">Assignment Support</option>
+                        <option value="Subject Revision">Subject Revision</option>
+                        <option value="Learning Resource Support">Learning Resource Support</option>
+                        <option value="Personal Guidance">Personal Guidance</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Assigned Teacher</label>
+                    <input type="text"
+                           name="assigned_by"
+                           placeholder="Teacher name">
+                </div>
+
+                <div>
+                    <label>Start Date</label>
+                    <input type="date" name="start_date">
+                </div>
+
+                <div>
+                    <label>Due Date</label>
+                    <input type="date" name="due_date">
+                </div>
+
+                <div class="full">
+                    <label>Intervention Description *</label>
+                    <textarea name="description"
+                              placeholder="Describe the academic support planned for this student..."
+                              required></textarea>
+                </div>
+
+                <div class="full">
+                    <button type="submit">Add Intervention</button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Intervention Records</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Intervention Type</th>
+                        <th>Description</th>
+                        <th>Assigned By</th>
+                        <th>Start Date</th>
+                        <th>Due Date</th>
+                        <th>Status & Follow-up</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in interventions %}
+
+                    <tr>
+                        <td>{{ item.student_id }}</td>
+                        <td>{{ item.student_name }}</td>
+                        <td>{{ item.subject_name or '-' }}</td>
+                        <td>{{ item.intervention_type }}</td>
+                        <td>{{ item.description }}</td>
+                        <td>{{ item.assigned_by or '-' }}</td>
+                        <td>{{ item.start_date or '-' }}</td>
+                        <td>{{ item.due_date or '-' }}</td>
+
+                        <td>
+                            <form class="status-form"
+                                  method="POST"
+                                  action="{{ url_for('update_intervention', intervention_id=item.id) }}">
+
+                                <select name="status" required>
+                                    <option value="Pending"
+                                        {% if item.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if item.status == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Completed"
+                                        {% if item.status == 'Completed' %}selected{% endif %}>
+                                        Completed
+                                    </option>
+                                </select>
+
+                                <textarea name="outcome_notes"
+                                          placeholder="Outcome / follow-up notes">{{ item.outcome_notes or '' }}</textarea>
+
+                                <button class="update-button" type="submit">
+                                    Update Status
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9">No intervention records available.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+topic,observation
+Structure,"OULAD is relational (7 CSVs) linked by keys: code_module/code_presentation, id_student, id_assessment, id_site. Modeling requires feature engineering/aggregation to a student-module-presentation grain."
+Scale,"studentVle.csv is large (10,655,280 rows). Aggregation (e.g., clicks by week/window, active days) is needed before ML."
+Missing values,"No NaN nulls detected by pandas, BUT placeholder ""?"" values exist: studentInfo.imd_band (1,111), studentRegistration.date_unregistration (22,521; expected for non-unregistered/completers), studentRegistration.date_registration (45), vle.week_from/week_to (5,243 each), studentAssessment.score (173). These must be handled explicitly."
+Duplicates,"No full-row duplicates in core tables except studentVle.csv (787,170 full-row duplicates; 2,195,960 duplicate key rows on module/presentation/student/site/date). studentVle duplicates should be investigated/aggregated during feature engineering (not by modifying source)."
+Attendance/study hours,Not directly available. No attendance or study-hours columns. VLE sum_click/date activity is an engagement proxy only (not attendance/study time).
+Internal/assignment marks,"Available via studentAssessment.csv score joined to assessments.csv. assessment_type distinguishes TMA (Tutor Marked Assessment), CMA (Computer Marked Assessment), and Exam. TMAs/CMAs are suitable as internal/assignment-like marks when time-capped."
+Target,"Natural outcome is studentInfo.final_result (Pass=12,361; Withdrawn=10,156; Fail=7,052; Distinction=3,024). Common at-risk label: Withdrawn+Fail vs Pass+Distinction (binary). Must be defined explicitly and paired with a prediction cutoff."
+Leakage,"Major leakage risks: using final_result, post-cutoff assessments/clicks, Exam scores, or unregistration date without a time cutoff. Same id_student appears across modules/presentations (group-aware split recommended)."
+Real-world validity,OULAD is a specific Open University UK context (2013-2014 modules). Results cannot be claimed as real-world accuracy for other institutions without independent validation.

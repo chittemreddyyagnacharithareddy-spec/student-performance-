@@ -1,0 +1,8 @@
+file,column,question_mark_count,question_mark_pct,note
+assessments.csv,date,11,5.3398, '?' used as placeholder/missing
+studentAssessment.csv,score,173,0.0995, '?' used as placeholder/missing
+studentInfo.csv,imd_band,1111,3.4087, '?' used as placeholder/missing
+studentRegistration.csv,date_registration,45,0.1381, '?' used as placeholder/missing
+studentRegistration.csv,date_unregistration,22521,69.0977, '?' used as placeholder/missing
+vle.csv,week_from,5243,82.3853, '?' used as placeholder/missing
+vle.csv,week_to,5243,82.3853, '?' used as placeholder/missing

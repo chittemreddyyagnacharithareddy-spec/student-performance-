@@ -1,0 +1,24 @@
+source_column,rule,match_accuracy,note
+Risk_Level,category -> At_Risk mapping,1.0,"deterministic=True; mapping={0: {'High': 0.0, 'Low': 1.0, 'Moderate': 1.0}, 1: {'High': 1.0, 'Low': 0.0, 'Moderate': 0.0}}"
+Early_Warning_Alert,category -> At_Risk mapping,1.0,"deterministic=True; mapping={0: {'Critical': 0.0, 'No Alert': 1.0, 'Warning': 1.0, 'Watch': 1.0}, 1: {'Critical': 1.0, 'No Alert': 0.0, 'Warning': 0.0, 'Watch': 0.0}}"
+Performance_Category,category -> At_Risk mapping,,"deterministic=False; mapping={0: {'Distinction': 1.0, 'Fail': 0.0, 'First Class': 1.0, 'Pass Class': 0.0215, 'Second Class': 0.7787}, 1: {'Distinction': 0.0, 'Fail': 1.0, 'First Class': 0.0, 'Pass Class': 0.9785, 'Second Class': 0.2213}}"
+Final_Semester_SGPA,Final_Semester_SGPA < 5.0 => At_Risk=1,0.87496,diagnostic only (outcome column)
+Final_Semester_SGPA,Final_Semester_SGPA <= 5.0 => At_Risk=1,0.8759,diagnostic only (outcome column)
+Final_Semester_SGPA,Final_Semester_SGPA < 5.5 => At_Risk=1,0.9348,diagnostic only (outcome column)
+Final_Semester_SGPA,Final_Semester_SGPA <= 5.5 => At_Risk=1,0.93588,diagnostic only (outcome column)
+Final_Semester_SGPA,Final_Semester_SGPA < 6.0 => At_Risk=1,0.89476,diagnostic only (outcome column)
+Final_Semester_SGPA,Final_Semester_SGPA <= 6.0 => At_Risk=1,0.8934,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 45 => At_Risk=1,0.87516,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 45 => At_Risk=1,0.8753,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 50 => At_Risk=1,0.93526,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 50 => At_Risk=1,0.9353,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 55 => At_Risk=1,0.89482,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 55 => At_Risk=1,0.8947,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 45 => At_Risk=1,0.87516,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 45 => At_Risk=1,0.8753,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 50 => At_Risk=1,0.93526,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 50 => At_Risk=1,0.9353,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage < 55 => At_Risk=1,0.89482,diagnostic only (outcome column)
+Final_Semester_Percentage,Final_Semester_Percentage <= 55 => At_Risk=1,0.8947,diagnostic only (outcome column)
+Performance_Trend,category -> At_Risk mapping,,"deterministic=False; mapping={0: {'Declining': 0.7028, 'Improving': 0.8974, 'Stable': 0.8005}, 1: {'Declining': 0.2972, 'Improving': 0.1026, 'Stable': 0.1995}}"
+Risk_Level+Early_Warning_Alert+Performance_Category,combo determines At_Risk_Flag,1.0,deterministic=True; groups=12
